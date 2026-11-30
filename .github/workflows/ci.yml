@@ -1,0 +1,22 @@
+name: MATLAB
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v2
+      - name: Run BMS simulation and acceptance checks
+        uses: matlab-actions/run-command@v2
+        with:
+          command: run_ev_bms_validation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bms-results
+          path: results/

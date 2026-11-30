@@ -1,6 +1,8 @@
 # EV Battery Management System (BMS): MATLAB Simulation and Fault Validation
 
-**Status:** Independent project starter / in progress  
+[![MATLAB](https://github.com/KunakaDK/EV-Battery-Management-System-BMS-Modelling-Fault-Validation/actions/workflows/ci.yml/badge.svg)](https://github.com/KunakaDK/EV-Battery-Management-System-BMS-Modelling-Fault-Validation/actions/workflows/ci.yml)
+
+**Status:** Independent project; all three validation scenarios pass  
 **Implementation:** MATLAB script (base MATLAB functions; no specialist toolbox required)  
 **Project type:** Simulation and software-level validation prototype; not a production BMS or vehicle test
 
@@ -31,8 +33,8 @@ The acceptance checks also enforce physical SOC bounds and an SOC estimation RMS
 
 ## Run
 
-1. Extract the project folder.
-2. Open MATLAB and set the Current Folder to this directory.
+1. Clone the repository.
+2. Open MATLAB and set the Current Folder to the repository root.
 3. Run:
 
 ```matlab
@@ -47,6 +49,18 @@ The script creates a `results` directory containing:
 - `temperature_sensor_fault.png`
 
 The script prints the test summary and raises an assertion if an acceptance check fails.
+
+## Example results
+
+Simulation and acceptance logic checked with GNU Octave 8.4 (fixed seed 42). Octave lacks MATLAB's `table` and was run headless, so the CSV and plot calls were stubbed for that check; exact figures in MATLAB may differ slightly because the random-number streams are not guaranteed identical.
+
+| Scenario | SOC RMSE (pp) | Voltage flag | Temperature flag | Detection latency | Acceptance |
+|---|---|---|---|---|---|
+| Nominal baseline | 0.097 | no | no | n/a | pass |
+| Voltage sensor bias (+8 V) | 0.070 | yes | no | 0 s after onset | pass |
+| Temperature sensor bias (+8 °C) | 0.097 | no | yes | 0 s after onset | pass |
+
+The +8 V and +8 °C biases exceed the 6 V and 4.5 °C residual thresholds, so both diagnostics latch on the first faulty sample.
 
 ## Model assumptions and limitations
 
